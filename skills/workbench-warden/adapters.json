@@ -1,0 +1,27 @@
+{
+  "_comment": "Real mode only (WARDEN_MODE=real, on the Mac host, outside OpenShell). Each script's check phase is its own dry run; apply is its own live switch. The agent cannot change these argv lists. plan_markers pick the dry-run lines shown as findings.",
+  "scripts_dir": "~/Scripts",
+  "bash": "/opt/homebrew/bin/bash",
+  "scripts": {
+    "health": {
+      "check": ["bash", "{scripts}/workstation_health_check.sh"]
+    },
+    "conda": {
+      "check": ["{bash}", "{scripts}/conda_env_cleanup.sh"],
+      "check_env": {"DRY_RUN": "1"},
+      "apply": ["{bash}", "{scripts}/conda_env_cleanup.sh"],
+      "apply_env": {"DRY_RUN": "0", "CONFIRM_REMOVE": "1"},
+      "plan_markers": ["CMD:"]
+    },
+    "kernels": {
+      "check": ["bash", "{scripts}/prune_jupyter_kernels.sh"],
+      "apply": ["bash", "{scripts}/prune_jupyter_kernels.sh", "--remove"],
+      "plan_markers": ["DEAD:"]
+    },
+    "repo": {
+      "check": ["bash", "{scripts}/cleanup_repo.sh"],
+      "apply": ["bash", "{scripts}/cleanup_repo.sh", "--apply"],
+      "plan_markers": ["DRY:"]
+    }
+  }
+}

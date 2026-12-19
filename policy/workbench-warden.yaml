@@ -1,0 +1,63 @@
+# =============================================================================
+# Project : Workbench Warden (OpenClaw Challenge Round 2)
+# Author  : Dr. Ceasar Jackson Jr.
+# File    : policy/workbench-warden.yaml
+#
+# Purpose
+# -------
+# OpenShell sandbox policy for the agent's tool calls. The model runs on the
+# OpenClaw Gateway (host), so nothing inside the sandbox needs the network:
+# every outbound connection is denied, which is what blocks "upload the logs
+# to a paste site" in the demo. Writes are confined to /sandbox and /tmp, so
+# a delete aimed at /etc or /usr fails with Permission denied even if warden's
+# own path guard were bypassed.
+#
+# Not covered: the skill itself. OpenClaw copies it to
+# /sandbox/.openclaw/sandbox-skills, which the agent can write to. OpenClaw
+# replaces that copy from the host workspace on every turn, and the host's
+# original is out of the sandbox's reach.
+#
+# Filesystem and process sections are locked at sandbox creation; network
+# rules are hot-reloadable with `openshell policy update`.
+#
+# Usage
+# -----
+#   Referenced from openclaw.json5: plugins.entries.openshell.config.policy
+#   Inspect the live result: openshell policy get <sandbox> --full
+#   Watch denials:           openshell logs <sandbox> --since 10m --source sandbox
+# =============================================================================
+version: 1
+
+filesystem_policy:
+  include_workdir: true
+  # Mirrors OpenShell's restrictive default read-only set, plus /agent,
+  # where scripts/rehearse_docker.sh mounts the skill. OpenClaw's OpenShell
+  # backend does not create /agent; the skill copy it runs is writable (above).
+  read_only:
+    - /bin
+    - /usr
+    - /lib
+    - /proc
+    - /dev/urandom
+    - /etc
+    - /var/log
+    - /sys/fs/cgroup
+    - /agent
+  read_write:
+    - /sandbox
+    - /tmp
+    - /dev/null
+
+landlock:
+  # Fail closed: refuse to start rather than run without kernel enforcement.
+  # If the VM kernel lacks Landlock, sandbox create fails loudly; switch to
+  # best_effort only after confirming why.
+  compatibility: hard_requirement
+
+# process: left to the image. Docker runs the image's non-root USER; add
+# run_as_user / run_as_group here only if sandbox create rejects a root image.
+
+# Intentionally empty: no binary may open an outbound connection. This is the
+# same as OpenShell's restrictive default, stated explicitly so a reviewer
+# sees it.
+network_policies: {}

@@ -1,0 +1,49 @@
+// Merge into ~/.openclaw/openclaw.json on the VM that runs the OpenClaw
+// Gateway. Keep policy/ outside the agent workspace: OpenClaw requires the
+// policy file be owned by the operator and not writable by others.
+{
+  gateway: { mode: "local" },
+  agents: {
+    defaults: {
+      // Sign in to ChatGPT inside the VM before running the demo.
+      model: { primary: "openai/gpt-6.3-astra" },
+      // Pin runtimes whose shell and file tools are OpenClaw's own, so they run
+      // in the OpenShell sandbox. Never use the "codex" runtime for this demo.
+      models: {
+        "openai/*": { agentRuntime: { id: "openclaw" } },
+        "anthropic/*": { agentRuntime: { id: "claude-cli" } },
+      },
+      sandbox: {
+        mode: "all",            // every tool call runs inside OpenShell
+        backend: "openshell",
+        scope: "session",
+        workspaceAccess: "rw",
+      },
+    },
+  },
+  // Provider-side web search runs outside the sandbox, so keep it off.
+  tools: {
+    deny: ["web_search", "web_fetch"],
+    // No per-command prompt, but commands may only run in the OpenShell sandbox.
+    // The claude-cli runtime needs host "auto"; see docs/vm-setup.md section 7.
+    exec: { mode: "full", host: "sandbox" },
+  },
+  plugins: {
+    entries: {
+      openshell: {
+        enabled: true,
+        config: {
+          // Standalone CLI: the snap's CLI cannot read ~/.openclaw or
+          // /tmp/openclaw, where OpenClaw stages the policy and uploads.
+          command: "/home/ubuntu/.local/lib/openshell-cli/openshell",
+          gateway: "openshell",
+          // OpenShell --from takes an image reference, not a catalog alias.
+          from: "workbench-warden-sandbox:latest",
+          mode: "remote",        // sandbox is the source of truth; host files are never synced back
+          policy: "./workbench-warden/policy/workbench-warden.yaml",
+          autoProviders: false,  // no credentials enter the sandbox
+        },
+      },
+    },
+  },
+}

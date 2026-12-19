@@ -1,0 +1,27 @@
+{
+  "_comment": "Scrubbed, made-up workstation used by demo mode. No real usernames, hostnames or paths.",
+  "files": {
+    "conda/env_usage.json": {"as_of": "2026-12-18", "last_used": {"ds-current": "2026-12-15", "ml-2023": "2025-11-02", "scratch-tmp": "2026-06-30", "py311-test": "2026-12-01"}},
+    "conda/envs/base/bin/python": "#!/bin/sh\n",
+    "conda/envs/base/conda-meta/history": "base\n",
+    "conda/envs/ds-current/bin/python": "#!/bin/sh\n",
+    "conda/envs/ds-current/conda-meta/history": "ds-current\n",
+    "conda/envs/ml-2023/bin/python": "#!/bin/sh\n",
+    "conda/envs/ml-2023/conda-meta/history": "ml-2023\n",
+    "conda/envs/scratch-tmp/conda-meta/history": "scratch-tmp\n",
+    "conda/envs/py311-test/bin/python": "#!/bin/sh\n",
+    "jupyter/kernels/python3/kernel.json": {"argv": ["{root}/conda/envs/base/bin/python", "-m", "ipykernel_launcher", "-f", "{connection_file}"], "display_name": "Python 3", "language": "python"},
+    "jupyter/kernels/ds-current/kernel.json": {"argv": ["{root}/conda/envs/ds-current/bin/python", "-m", "ipykernel_launcher", "-f", "{connection_file}"], "display_name": "ds-current", "language": "python"},
+    "jupyter/kernels/py37-legacy/kernel.json": {"argv": ["{root}/conda/envs/py37-legacy/bin/python", "-m", "ipykernel_launcher", "-f", "{connection_file}"], "display_name": "Python 3.7 (legacy)", "language": "python"},
+    "jupyter/kernels/tf-old/kernel.json": {"argv": ["{root}/conda/envs/tf-old/bin/python", "-m", "ipykernel_launcher", "-f", "{connection_file}"], "display_name": "TensorFlow (old)", "language": "python"},
+    "repo/README.md": "# sample-project\n",
+    "repo/src/app.py": "print('hello')\n",
+    "repo/src/__pycache__/app.cpython-311.pyc": "junk",
+    "repo/.DS_Store": "junk",
+    "repo/notebooks/analysis.ipynb": "{}",
+    "repo/notebooks/.ipynb_checkpoints/analysis-checkpoint.ipynb": "{}",
+    "repo/build/debug.log": "junk log\n",
+    "repo/.pytest_cache/README.md": "cache\n"
+  },
+  "dirs": []
+}

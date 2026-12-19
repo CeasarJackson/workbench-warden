@@ -1,0 +1,10 @@
+=== workstation_health_check (demo fixture, scrubbed) ===
+INFO: macOS 15.2, uptime 9 days
+PASS: FileVault enabled
+PASS: Firewall enabled
+WARN: Boot volume 87% full (42 GB free of 494 GB)
+WARN: 3 software updates pending (run softwareupdate -l)
+PASS: Time Machine last backup 6 hours ago
+WARN: Homebrew reports 14 outdated formulae
+FAIL: Login item points to a missing app: com.example.oldsync.agent
+PASS: SMART status verified

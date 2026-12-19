@@ -1,0 +1,13 @@
+# Runtime state and logs never belong in the repo
+warden-state/
+warden-demo/
+logs/
+*.log
+!skills/workbench-warden/fixtures/**
+# Secrets
+.env
+.env.*
+*.key
+__pycache__/
+*.pyc
+.DS_Store
