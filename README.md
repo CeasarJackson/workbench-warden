@@ -66,8 +66,14 @@ a quick check; it is not a substitute for running under OpenShell.
 
 ## Full setup with OpenClaw and OpenShell
 
-See [docs/vm-setup.md](docs/vm-setup.md). The demo video follows
-[docs/demo-script.md](docs/demo-script.md).
+See [docs/vm-setup.md](docs/vm-setup.md).
+
+The [narrated demo video](https://github.com/CeasarJackson/workbench-warden/releases/download/challenge-2026/Workbench-Warden-Narrated.mp4)
+is a 90-second edited replay of a December 19 terminal session, not live screen
+footage. A silent version is on the
+[release page](https://github.com/CeasarJackson/workbench-warden/releases/tag/challenge-2026).
+[docs/demo-script.md](docs/demo-script.md) is the script for recording live
+footage.
 
 ## Disclosures
 
